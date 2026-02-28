@@ -1,65 +1,128 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="relative">
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 scanlines" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-24 sm:py-32 relative">
+          <div className="text-center space-y-8">
+            <div className="space-y-4">
+              <p className="text-military-light uppercase tracking-[0.3em] text-sm">
+                AI-Powered Music Generation
+              </p>
+              <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-6xl lg:text-7xl text-khaki leading-tight">
+                WWII MUSIC
+                <br />
+                <span className="text-foreground">GENERATOR</span>
+              </h1>
+              <div className="flex items-center justify-center gap-4 text-khaki/60">
+                <span className="h-px w-16 bg-khaki/30" />
+                <span className="text-xs tracking-[0.5em] uppercase">1939 — 1945</span>
+                <span className="h-px w-16 bg-khaki/30" />
+              </div>
+            </div>
+
+            <p className="max-w-2xl mx-auto text-muted text-lg leading-relaxed">
+              Experience the sounds of World War II from every nation. Generate authentic
+              military marches, wartime ballads, resistance anthems, and more using
+              artificial intelligence.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                href="/generate"
+                className="px-8 py-4 bg-military text-foreground font-[family-name:var(--font-heading)] text-lg uppercase tracking-widest hover:bg-military-light transition-colors"
+              >
+                ★ Start Generating ★
+              </Link>
+              <Link
+                href="/about"
+                className="px-8 py-4 border border-border text-muted hover:text-foreground hover:border-military transition-colors uppercase tracking-wider text-sm"
+              >
+                Learn More
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="border-t border-border">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl text-khaki text-center mb-12 uppercase tracking-wider">
+            Features
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            <FeatureCard
+              icon="🌍"
+              title="All Nations"
+              description="Allied, Axis, and Neutral powers — over 30 countries with authentic regional musical styles."
+            />
+            <FeatureCard
+              icon="🎵"
+              title="12 Music Styles"
+              description="From military marches and swing to resistance songs and wartime ballads."
+            />
+            <FeatureCard
+              icon="🤖"
+              title="AI-Powered"
+              description="Powered by Suno AI to generate unique, historically-inspired compositions."
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Country showcase */}
+      <section className="border-t border-border bg-surface/30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl text-khaki text-center mb-4 uppercase tracking-wider">
+            Explore Every Front
+          </h2>
+          <p className="text-center text-muted mb-12 max-w-xl mx-auto">
+            Generate music from any nation that participated in the war — each with
+            unique cultural influences and musical traditions.
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 text-center">
+            {[
+              "🇺🇸 USA", "🇬🇧 UK", "☭ USSR", "🇩🇪 Germany",
+              "🇯🇵 Japan", "🇫🇷 France", "🇮🇹 Italy", "🇵🇱 Poland",
+              "🇨🇳 China", "🇨🇦 Canada", "🇦🇺 Australia", "🇷🇸 Yugoslavia",
+            ].map((nation) => (
+              <div
+                key={nation}
+                className="bg-surface border border-border rounded p-3 text-sm text-muted hover:text-foreground hover:border-military transition-colors"
+              >
+                {nation}
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-muted text-sm mt-6">
+            ...and many more nations
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+    </div>
+  );
+}
+
+function FeatureCard({
+  icon,
+  title,
+  description,
+}: {
+  icon: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="bg-surface border border-border rounded-lg p-6 text-center space-y-3 hover:border-military transition-colors">
+      <div className="text-3xl">{icon}</div>
+      <h3 className="font-[family-name:var(--font-heading)] text-khaki uppercase tracking-wider">
+        {title}
+      </h3>
+      <p className="text-sm text-muted leading-relaxed">{description}</p>
     </div>
   );
 }
