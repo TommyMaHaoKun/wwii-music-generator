@@ -112,37 +112,61 @@ export function buildSunoParams(request: GenerationRequest): SunoPromptParams {
   // Title
   const title = `${mood.label} ${style.label} of ${country.name} (WWII)`;
 
-  // Style tag — all musical direction (up to 1000 chars)
+  // Style tag — all musical direction
   // Be extremely explicit about the era to prevent any modern leakage
   const styleParts = [
+    // Core identity
     style.label,
     mood.label.toLowerCase(),
     countryContext,
     `sung in ${language}`,
-    "strictly 1940s World War II era",
-    "authentic vintage recording from the 1940s",
-    "old gramophone and radio broadcast quality",
-    "acoustic instruments only: brass band, strings, woodwinds, piano, accordion, drums",
-    "warm analog mono recording with vinyl crackle",
-    "ABSOLUTELY NO rock, NO electric guitar, NO drums kit with cymbals crash",
-    "NO pop, NO hip-hop, NO rap, NO EDM, NO synthesizer, NO electronic sound",
-    "NO modern vocals, NO belting, NO auto-tune, NO reverb effect",
-    "NO modern beat, NO backbeat, NO drum machine",
-    "style of 1940s wartime radio broadcast",
+
+    // Era enforcement
+    "strictly 1940s World War II era music",
+    "sounds exactly like a real recording from 1939-1945",
+
+    // Recording quality — old radio / gramophone feel
+    "old AM radio broadcast quality",
+    "mono recording with vinyl crackle and tape hiss throughout",
+    "scratchy gramophone surface noise",
+    "lo-fi vintage tube microphone warmth",
+    "sounds like a worn-out 78 RPM shellac record",
+    "muffled low-fidelity audio with limited frequency range",
+
+    // Allowed instruments ONLY
+    "ONLY acoustic instruments from the 1940s era",
+    "military snare drum and bass drum ONLY for percussion",
+    "brass section: trumpet, trombone, tuba, French horn",
+    "woodwinds: clarinet, flute, oboe",
+    "strings: violin, cello, upright bass",
+    "piano, accordion, harmonica",
+    "NO drum kit, NO hi-hat, NO ride cymbal, NO crash cymbal, NO tom fills",
+
+    // Vocal style
+    "vocal style: crooner, choir, or folk singer from the 1940s",
+    "natural vibrato, no modern vocal processing",
+    "singing style like Vera Lynn, Marlene Dietrich, or Red Army Choir",
+
+    // ABSOLUTE PROHIBITIONS
+    "ABSOLUTELY NO rock in any form",
+    "NO electric guitar, NO bass guitar, NO distortion, NO overdrive",
+    "NO pop, NO hip-hop, NO rap, NO R&B, NO soul, NO funk",
+    "NO EDM, NO techno, NO house, NO dubstep",
+    "NO synthesizer, NO keyboard, NO electronic sound of any kind",
+    "NO drum machine, NO modern drum kit, NO backbeat pattern",
+    "NO auto-tune, NO pitch correction, NO vocal effects",
+    "NO modern reverb, NO delay effect, NO compression",
+    "NO modern production techniques whatsoever",
+    "NO guitar solo, NO bass drop, NO beat drop",
   ];
   if (request.customPrompt?.trim()) {
     styleParts.push(request.customPrompt.trim());
   }
   const styleTag = styleParts.join(", ");
 
-  // Lyrics prompt — description for lyrics generation API (max 200 chars)
-  // This tells the lyrics API WHAT to write about, it does NOT become the lyrics itself
+  // Lyrics prompt — description for lyrics generation API
   const customBit = request.customPrompt?.trim() ? `, ${request.customPrompt.trim()}` : "";
-  let lyricsPrompt = `${mood.label} ${style.label.toLowerCase()} in ${language} about ${theme}, WWII ${country.name} 1940s${customBit}`;
-  // Trim to 200 char limit
-  if (lyricsPrompt.length > 200) {
-    lyricsPrompt = lyricsPrompt.slice(0, 197) + "...";
-  }
+  const lyricsPrompt = `${mood.label} ${style.label.toLowerCase()} in ${language} about ${theme}, WWII ${country.name} 1940s era, historically authentic${customBit}`;
 
   return { title, style: styleTag, lyricsPrompt };
 }
