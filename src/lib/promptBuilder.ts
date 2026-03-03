@@ -164,9 +164,12 @@ export function buildSunoParams(request: GenerationRequest): SunoPromptParams {
   }
   const styleTag = styleParts.join(", ");
 
-  // Lyrics prompt — description for lyrics generation API
+  // Lyrics prompt — description for lyrics generation API (hard limit: 200 chars)
   const customBit = request.customPrompt?.trim() ? `, ${request.customPrompt.trim()}` : "";
-  const lyricsPrompt = `${mood.label} ${style.label.toLowerCase()} in ${language} about ${theme}, WWII ${country.name} 1940s era, historically authentic${customBit}`;
+  let lyricsPrompt = `${mood.label} ${style.label.toLowerCase()} in ${language}, ${theme}, ${country.name} WWII 1940s${customBit}`;
+  if (lyricsPrompt.length > 200) {
+    lyricsPrompt = lyricsPrompt.slice(0, 197) + "...";
+  }
 
   return { title, style: styleTag, lyricsPrompt };
 }
